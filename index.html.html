@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MA2026 Maritime Law & Personnel Management — MCQ Practice</title>
+<style>
+  :root {
+    --primary: #0f3460;
+    --primary-light: #1a4b84;
+    --accent: #0077b6;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --correct-bg: #dcfce7;
+    --correct-border: #16a34a;
+    --correct-text: #14532d;
+    --wrong-bg: #fee2e2;
+    --wrong-border: #dc2626;
+    --wrong-text: #7f1d1d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 16px;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(15, 52, 96, 0.15);
+  }
+  header h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  header p {
+    font-size: 0.88rem;
+    opacity: 0.85;
+  }
+  .controls {
+    background: var(--card);
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .controls select {
+    flex: 1 1 240px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.92rem;
+    background: #fff;
+    color: var(--text);
+  }
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+  }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #005f92; }
+  .btn-primary:disabled, .btn-secondary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .stats-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    padding: 0 4px;
+  }
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .question-text {
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: var(--text);
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    font-weight: 400;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: #f0f9ff;
+  }
+  .option-letter {
+    font-weight: 700;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .option-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+    font-weight: 600;
+  }
+  .option-btn.correct .option-letter {
+    background: var(--correct-border);
+    color: #fff;
+  }
+  .option-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+  .option-btn.wrong .option-letter {
+    background: var(--wrong-border);
+    color: #fff;
+  }
+  .explanation {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #f1f5f9;
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #334155;
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .jump-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .jump-box input {
+    width: 60px;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  .summary-panel {
+    text-align: center;
+    padding: 24px;
+    display: none;
+  }
+  .summary-panel.show { display: block; }
+  .score-big {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 12px 0;
+  }
+  @media (max-width: 520px) {
+    .card { padding: 18px; }
+    .question-text { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Maritime Law &amp; Personnel Management (MA2026)</h1>
+    <p>Interactive MCQ Practice &bull; Lessons 1 – 15 (98 Questions)</p>
+  </header>
+
+  <div class="controls">
+    <select id="lessonSelect" aria-label="Filter by Lesson">
+      <option value="ALL">All Lessons (98 Questions)</option>
+    </select>
+    <div class="btn-group">
+      <button class="btn-secondary" id="shuffleBtn" title="Randomize question order">Shuffle</button>
+      <button class="btn-secondary" id="resetBtn" title="Clear answers and restart">Reset</button>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <span id="counterText">Question 1 of 98</span>
+    <span id="scoreText">Score: 0 / 0 answered</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="card" id="quizCard">
+    <span class="badge" id="lessonBadge">Lesson 1</span>
+    <div class="question-text" id="questionText">Loading...</div>
+    <div class="options" id="optionsContainer"></div>
+    <div class="explanation" id="explanationBox"></div>
+  </div>
+
+  <div class="card summary-panel" id="summaryPanel">
+    <h2>Practice Set Complete</h2>
+    <div class="score-big" id="finalScore">0 / 0</div>
+    <p id="finalPercent" style="color: var(--muted); margin-bottom: 18px;"></p>
+    <div class="btn-group" style="justify-content: center;">
+      <button class="btn-primary" id="reviewWrongBtn">Practice Missed Questions</button>
+      <button class="btn-secondary" id="restartSummaryBtn">Restart Set</button>
+    </div>
+  </div>
+
+  <div class="nav-footer" id="navFooter">
+    <button class="btn-secondary" id="prevBtn">&larr; Previous</button>
+    <div class="jump-box">
+      <span>Go to #</span>
+      <input type="number" id="jumpInput" min="1" value="1" aria-label="Question number">
+    </div>
+    <button class="btn-primary" id="nextBtn">Next &rarr;</button>
+  </div>
+</div>
+
+<script>
+const ALL_QUESTIONS = [{"id": 1, "lesson": "Lesson 1: Introduction and Sources of Law", "q": "The Court of Appeal hears and determines appeals against any judgment or order of the High Court in:", "options": ["Civil matter only.", "Criminal matter only.", "Any civil or criminal matter.", "International disputes."], "ans": 2, "exp": ""}, {"id": 2, "lesson": "Lesson 1: Introduction and Sources of Law", "q": "The President in Singapore is elected by the people and is empowered to:", "options": ["Veto appointments to public office.", "Detain illegal immigrants for a long period of time without trial.", "Reverse the decision made by judges in the Court of Appeal.", "Revoke the citizenship of a naturalised Singapore citizen."], "ans": 0, "exp": ""}, {"id": 3, "lesson": "Lesson 1: Introduction and Sources of Law", "q": "Which court has the jurisdiction to hear and determine any claims relating to a dispute arising from any contract for the provision of services, where the claim is below $10,000?", "options": ["Privy Council.", "Small Claims Tribunal.", "District Court.", "Magistrate's Court."], "ans": 1, "exp": ""}, {"id": 4, "lesson": "Lesson 1: Introduction and Sources of Law", "q": "Public law is that part of the law that governs the relation between citizens and the state and one state with another, which includes:", "options": ["Contract law.", "Property law.", "Constitutional law.", "Tort law."], "ans": 2, "exp": ""}, {"id": 5, "lesson": "Lesson 1: Introduction and Sources of Law", "q": "For a Bill to become law, it has to be passed by Parliament and:", "options": ["Approved by the Prime Minister.", "Approved by the Head of the Judiciary.", "Assented to by the Chief Justice.", "Assented to by the President."], "ans": 3, "exp": ""}, {"id": 6, "lesson": "Lesson 2: Contract, Agency & Tort Law", "q": "For a contract to be legally binding, the parties must:", "options": ["Provide consideration in the form of money only.", "Fulfil their obligations within one month after signing the agreement.", "Have intention to create business relations.", "Have the capacity to contract."], "ans": 3, "exp": ""}, {"id": 7, "lesson": "Lesson 2: Contract, Agency & Tort Law", "q": "A condition is a major term of a contract and if it is breached, the injured party:", "options": ["Would be able to treat the contract as being discharged.", "Can make a police report.", "Can elect to sue the other party in an international court.", "Can demand that the service or goods be provided to him without any payment."], "ans": 0, "exp": ""}, {"id": 8, "lesson": "Lesson 2: Contract, Agency & Tort Law", "q": "An agent would lose his right to be indemnified by his principal if:", "options": ["He lacks the knowledge to perform the tasks that are given to him.", "He fails to provide good services to him.", "He acted outside his authority.", "He is slow in executing his instructions."], "ans": 2, "exp": ""}, {"id": 9, "lesson": "Lesson 2: Contract, Agency & Tort Law", "q": "An agency may be terminated in several ways including:", "options": ["Revoking the principal's authority and so prevent him from making binding contracts with third parties.", "By mutual agreement between the parties involved.", "By the bankruptcy of the principal's business partner.", "By the death of the agent's family member."], "ans": 1, "exp": ""}, {"id": 10, "lesson": "Lesson 2: Contract, Agency & Tort Law", "q": "Tort is different from contract in that the duties under tort are primarily:", "options": ["Enforceable in a court if the action is brought by the parties within one year.", "Enshrined in IMO Conventions.", "Fixed by parties themselves.", "Fixed by law."], "ans": 3, "exp": ""}, {"id": 11, "lesson": "Lesson 2: Contract, Agency & Tort Law", "q": "If a person commits a fraud and results in injury to the deceived party, he may claim damages for the:", "options": ["Tort of deceit.", "Tort of negligence.", "Tort of nuisance.", "Tort of conversion."], "ans": 0, "exp": ""}, {"id": 12, "lesson": "Lesson 3: International Maritime Organisation (IMO)", "q": "The International Maritime Organisation is a specialised agency of the United Nations with responsibility for the:", "options": ["Attainment of the highest level of health of all people in the world.", "Promotion of social justice and labour rights of transportation workers.", "Safety and security of international shipping.", "Prevention of marine pollution by shore facilities."], "ans": 2, "exp": ""}, {"id": 13, "lesson": "Lesson 3: International Maritime Organisation (IMO)", "q": "The International Maritime Organisation aims to:", "options": ["Promote the effective control of all sources of marine pollution.", "Improve the health, welfare and productivity of seafarers.", "Assist member states in resolving their maritime disputes.", "Promote shipping commerce internationally."], "ans": 0, "exp": ""}, {"id": 14, "lesson": "Lesson 3: International Maritime Organisation (IMO)", "q": "The Marine Environment Protection Committee considers:", "options": ["All matters related to safety of navigation.", "Any matters related to controlling of pollution from oil rigs.", "Any matters related to maritime communication.", "All matters related to preventing pollution from ships."], "ans": 3, "exp": ""}, {"id": 15, "lesson": "Lesson 3: International Maritime Organisation (IMO)", "q": "Before a Convention comes into force and binds all participating states, it has to:", "options": ["Be approved and supported by the international court.", "Be ratified by individual governments.", "Be agreed verbally by individual governments.", "Be endorsed by the United Nations."], "ans": 1, "exp": ""}, {"id": 16, "lesson": "Lesson 3: International Maritime Organisation (IMO)", "q": "The enforcement of the Convention depends on:", "options": ["How much military support the United Nations can provide.", "How far Interpol is prepared to apprehend and punish regular offenders.", "The ability of the international court to authorise economic sanctions.", "How far the Contracting Parties are prepared to implement and enforce its provisions."], "ans": 3, "exp": ""}, {"id": 17, "lesson": "Lesson 4: Role of Master in Shipping", "q": "The role of the Master may be divided into separate categories as follows:", "options": ["Law of the sea, limited ambassador and manager of a commercial enterprise.", "Law officer, safety officer and manager of a commercial enterprise.", "Disciplinarian, doctor and servant of the law.", "Ship's commander, diplomat and lawyer."], "ans": 1, "exp": ""}, {"id": 18, "lesson": "Lesson 4: Role of Master in Shipping", "q": "The ship owner relies on the Master to manage his ship with regard to:", "options": ["Safety of the ship, cargo, passengers and crew.", "Safety of the ship, cargo, passengers, crew and protection of the marine environment.", "Safety of the ship, passengers, crew and protection of the marine environment.", "Safety of the ship and protection of the marine environment."], "ans": 1, "exp": ""}, {"id": 19, "lesson": "Lesson 4: Role of Master in Shipping", "q": "The Master as an Agent of the Charterer means that:", "options": ["He has to obey all orders of the charterers that take priority over the owners.", "He has to comply fully with the charterers' orders at all times throughout the voyage.", "Charterers have a right to tell the Master where to sail to, what cargo to load and discharge, but have no right to order him on matters of safety and navigation.", "Charterers are fully responsible for the actions of the Master, thus exonerating the owners against any claims that may arise during the period of charter."], "ans": 2, "exp": ""}, {"id": 20, "lesson": "Lesson 4: Role of Master in Shipping", "q": "The Master may act as an Agent of Necessity in instances whereby:", "options": ["He feels it necessary for the safety of the ship and the marine environment.", "There is real and immediate danger to the vessel and crew.", "He finds it necessary to pledge the ship/cargo to complete the voyage.", "'On the spot assessment' of the degree of danger and the consequent need for emergency measures may only be made by him."], "ans": 1, "exp": ""}, {"id": 21, "lesson": "Lesson 4: Role of Master in Shipping", "q": "The Master can give a bottomry bond or a respondentia bond in cases of dire necessity:", "options": ["Where he needs to raise money to complete the voyage and is left with no other option than to pledge his ship/cargo.", "To dispose of goods which are a danger to the ship and/or crew.", "Where the ship is being traded by the owners for their own account.", "Where he is a servant of the law and an agent of both his principal and owner."], "ans": 0, "exp": ""}, {"id": 22, "lesson": "Lesson 4: Role of Master in Shipping", "q": "The person whose name is recorded in the Certificate of Registry is known as:", "options": ["The shipper.", "The consignee.", "The chartering owner.", "The registered owner."], "ans": 3, "exp": ""}, {"id": 23, "lesson": "Lesson 5: Maritime Labour Convention (MLC)", "q": "One of the objectives of the Maritime Labour Convention is to:", "options": ["Increase the salary of the seafarers.", "Secure the future employment of the seafarers.", "Improve the working condition of the seafarers.", "Provides ship owners with a better competitive advantage."], "ans": 2, "exp": ""}, {"id": 24, "lesson": "Lesson 5: Maritime Labour Convention (MLC)", "q": "Which provisions of the MLC are mandatory?", "options": ["The Regulations and the provisions of Part A of the Code.", "The Regulations and the provisions of Part B of the Code.", "The provisions of both Part A and Part B.", "Only the Regulations."], "ans": 0, "exp": ""}, {"id": 25, "lesson": "Lesson 5: Maritime Labour Convention (MLC)", "q": "The MLC is applicable to:", "options": ["Cargo ships of 200 gross tonnage and above which navigate exclusively in inland waters.", "Ships engaged in fishing in international waters.", "Warships or naval auxiliaries.", "Cargo ships of 500 gross tonnage and above which are engaged in international voyages."], "ans": 3, "exp": ""}, {"id": 26, "lesson": "Lesson 5: Maritime Labour Convention (MLC)", "q": "A seafarer may be recruited by a manning agency that is based in a State that is not a party to the MLC. The responsibility to ensure that this manning agency conforms with the requirements of the MLC lies with the:", "options": ["Trade union.", "Shipowner.", "Flag State.", "Port State."], "ans": 1, "exp": ""}, {"id": 27, "lesson": "Lesson 5: Maritime Labour Convention (MLC)", "q": "The minimum hours of rest under the MLC are:", "options": ["At least 10 hours in any 24-hr period; and 77 hours in any 7-day period.", "At least 12 hours in any 24-hr period; and 77 hours in any 7-day period.", "At least 14 hours in any 24-hr period; and 72 hours in any 7-day period.", "None of the above."], "ans": 0, "exp": ""}, {"id": 28, "lesson": "Lesson 6: Collision Law", "q": "Collisions between vessels may result in:", "options": ["Both civil and criminal liability.", "Heavy damages to property, loss of life and unlimited liability.", "Contractual and statutory rights of the plaintiff to sue.", "The statutory presumption of fault."], "ans": 0, "exp": ""}, {"id": 29, "lesson": "Lesson 6: Collision Law", "q": "When a collision between vessels occur, the finding of the Court may be:", "options": ["That one of the vessels was solely to blame.", "That both vessels were in some degree to blame.", "That neither vessel is to blame, i.e. result of inevitable accident.", "All of the above."], "ans": 3, "exp": ""}, {"id": 30, "lesson": "Lesson 6: Collision Law", "q": "Inevitable Accident means that:", "options": ["The ship that had the last opportunity to avoid the collision shall be regarded as the sole cause of the collision.", "The accident was caused by some external event beyond the ship's control.", "An accident could not be avoided even if avoiding action could have been taken but the wrong action was taken due to urgency.", "The accident was caused purely by a mistake made by the ship's master only."], "ans": 1, "exp": ""}, {"id": 31, "lesson": "Lesson 6: Collision Law", "q": "The Maritime Convention Act 1911 gives special treatment to personal injury and death claimants by allowing them to:", "options": ["Sue the carrying ship as an individual tortfeasor.", "Sue the non-carrying ship as an individual tortfeasor.", "Sue the wrongdoing ships as joint tortfeasors.", "None of the above."], "ans": 2, "exp": ""}, {"id": 32, "lesson": "Lesson 6: Collision Law", "q": "Which rule is more likely to apply to collisions between a moving ship and a stationary one?", "options": ["The 'last opportunity' rule.", "Doctrine of alternative danger.", "Inevitable Accident.", "Collision Regulation."], "ans": 0, "exp": ""}, {"id": 33, "lesson": "Lesson 6: Collision Law", "q": "The English concept of apportionment of blame is whereby liability of colliding vessels shall be:", "options": ["In proportion of 50-50.", "In proportion to their established respective degrees of fault.", "Considered as being equally held at fault.", "Ascertained by the court based on prima facie evidence."], "ans": 1, "exp": ""}, {"id": 34, "lesson": "Lesson 6: Collision Law", "q": "To counteract Presumption of Fault, the moving vessel would need to prove that:", "options": ["The anchored ship was improperly positioned and/or improperly lit at night.", "The anchored ship had failed to maintain a watch where circumstances required.", "The anchored ship had failed to take adequate steps to avoid the collision.", "All of the above."], "ans": 3, "exp": ""}, {"id": 35, "lesson": "Lesson 6: Collision Law", "q": "The object of the Both to Blame Collision clause is to enable:", "options": ["A presumption to be made that both vessels are held to blame.", "Owners of carrying ships to recover damage costs indirectly paid to their shippers.", "The courts to place blame on both vessels where cargo damage had occurred.", "Cargo owners to be also held to blame for any pollution to the environment."], "ans": 1, "exp": ""}, {"id": 36, "lesson": "Lesson 7: Salvage", "q": "The 1st Principle of Salvage is expressed in the phrase:", "options": ["Danger must be real and immediate.", "No Pain - No Gain.", "No Try - No Reward.", "No Cure - No Pay."], "ans": 3, "exp": ""}, {"id": 37, "lesson": "Lesson 7: Salvage", "q": "The 2nd Principle of Salvage is that:", "options": ["The owners of the salved property should contribute to the salvage award in proportion to the value of their property salved.", "The owners and charterers should contribute to the salvage award in proportion to their stake in the property/cargo salved.", "Those who have a stake in the salvage operation should be rewarded in proportion to their loss/gain in the salvage.", "Salvage award should be in accordance with the ability and ingenuity of the salvors in the face of danger."], "ans": 0, "exp": ""}, {"id": 38, "lesson": "Lesson 7: Salvage", "q": "The lien for salvage gives the salvor the right:", "options": ["To sell the property but not its cargo.", "To arrest the property only if its ownership has not changed hands.", "To arrest the property even if it had changed ownership.", "To dispose of the property in whatever manner he wishes."], "ans": 2, "exp": ""}, {"id": 39, "lesson": "Lesson 7: Salvage", "q": "General elements which govern the Assessment of Salvage are:", "options": ["As outlined in Lloyd's Open Form of Salvage Agreement.", "Based on government decision where the salvage took place.", "Degree of danger and risk, labour incurred, enterprise and skill of salvors, value of property salved and the loss, if any, suffered by the salvors.", "Based on the assessment of the Classification Society's Surveyor."], "ans": 2, "exp": ""}, {"id": 40, "lesson": "Lesson 7: Salvage", "q": "Conditions necessary for a Salvage to be awarded are:", "options": ["The property must be in real but not necessarily immediate danger.", "The service rendered must be voluntary.", "The service must be successful.", "All of the above."], "ans": 3, "exp": ""}, {"id": 41, "lesson": "Lesson 7: Salvage", "q": "The 'safety net' concept in LOF80 made a limited departure from No Cure - No Pay:", "options": ["Providing award even if unsuccessful if it is a laden or partly laden tanker where there was no negligence on the part of the crew in the operation.", "Providing award even if unsuccessful as long as the salvors prevented or reduced pollution that might have been worse had they not attempted.", "Compensation may be given to salvors who tried their best but due to an 'Act of God' it was impossible to complete the salvage.", "Compensation may still be given for an unsuccessful salvage if circumstances of the case prove that all means to save the vessel had been expended."], "ans": 0, "exp": ""}, {"id": 42, "lesson": "Lesson 7: Salvage", "q": "The total special compensation under Article 14 shall be paid only if and to the extent that it is greater than any reward recoverable by the salvor under:", "options": ["LOF 80.", "LOF 2000.", "Article 13.", "SCOPIC Clause."], "ans": 2, "exp": ""}, {"id": 43, "lesson": "Lesson 7: Salvage", "q": "Crew members are eligible to claim for Salvage if:", "options": ["The vessel was found to be in dire danger and it was not possible to call for a salvage company to aid due to time constraints.", "The crew members proved to have put more effort than is necessarily called for by the ordinary practice of seamen.", "They had abandoned ship but came back to salvage it as commanded by the master and were successful in it.", "They had abandoned ship as commanded by the master and later came back to salvage it on their own and were successful."], "ans": 3, "exp": ""}, {"id": 44, "lesson": "Lesson 7: Salvage", "q": "Under the general maritime law, life salvage is:", "options": ["Not payable at all if the salvors are ship's crew.", "Payable if the property is saved as well as life.", "Not a form of salvage as awards are only given for saving property.", "Payable if it is proven that the danger is real and the service successful."], "ans": 1, "exp": ""}, {"id": 45, "lesson": "Lesson 8: Limitation of Liability", "q": "The purpose of limiting liability is to:", "options": ["encourage ship owners to carry on their business as well as to assist ship owners in getting sufficient insurance to cover possible losses and therefore assist claimants in being paid at least a portion of their losses.", "limit costs incurred in maritime accidents.", "encourage ship owners to implement safety practice onboard their vessels.", "encourage ship owners to carry on their business."], "ans": 0, "exp": ""}, {"id": 46, "lesson": "Lesson 8: Limitation of Liability", "q": "Limitation is based on:", "options": ["the type of incident/accident.", "the conduct barring claims.", "the ship's tonnage.", "the area/zone where the incident/accident occurred."], "ans": 2, "exp": ""}, {"id": 47, "lesson": "Lesson 8: Limitation of Liability", "q": "Persons entitled to limit Liability are:", "options": ["Stevedores.", "Classification Society Surveyors.", "Insurers, salvors, owners, charterers, managers and operators of ships, whether seagoing or not.", "Cargo Owners."], "ans": 2, "exp": ""}, {"id": 48, "lesson": "Lesson 8: Limitation of Liability", "q": "Types of Claims excluded from Limitation of Liability are:", "options": ["other loss resulting from infringement of rights other than contractual rights.", "oil pollution damage within the meaning of CLC 92.", "loss of life or personal injury or damage to property.", "none of the above."], "ans": 1, "exp": ""}, {"id": 49, "lesson": "Lesson 8: Limitation of Liability", "q": "The Shipowner can be barred from limiting liability if it is proved that:", "options": ["he has intentionally or recklessly with knowledge caused such loss.", "he has negligently caused such loss.", "the loss resulted by the act, neglect or default of his master and servants.", "the loss resulted by the act, neglect or default of the salvor."], "ans": 0, "exp": ""}, {"id": 50, "lesson": "Lesson 8: Limitation of Liability", "q": "Which Act and which sections of the Act implement the Convention on Limitation of Liability for Maritime Claims 1976:", "options": ["The Penal Code.", "The Bunker Pollution Act.", "The Fire Prevention Act.", "Merchant Shipping Act Sections 134 - 144."], "ans": 3, "exp": ""}, {"id": 51, "lesson": "Lesson 8: Limitation of Liability", "q": "Which parts of the Convention are excluded from applying in Singapore?", "options": ["Article 2 Paragraphs 1(d) & 1(e);", "Article 3;", "Article 6; or", "The entire Convention has the force of law in Singapore."], "ans": 0, "exp": ""}, {"id": 52, "lesson": "Lesson 9: Classification Societies", "q": "Classification societies are authorised to inspect ships, oil rigs and submarines and issue certificates on behalf of the:", "options": ["IMO.", "United Nations.", "Flag state.", "Port state."], "ans": 2, "exp": ""}, {"id": 53, "lesson": "Lesson 9: Classification Societies", "q": "Under the Rules established by the Classification societies, classification process of ships consists of:", "options": ["attendance at the destruction of the vessel in the scrapyard by a classification society surveyor.", "a technical review of the design plans and related documents for a new vessel to verify compliance with the applicable rules.", "a technical review of the power generation and auxiliary systems for a new aircraft to verify compliance with the applicable rules.", "attendance of a dockmaster at the sea trials and other trials relating to the vessel and its equipment prior to delivery."], "ans": 1, "exp": ""}, {"id": 54, "lesson": "Lesson 9: Classification Societies", "q": "Class is assigned to a ship upon:", "options": ["successfully passing the safety audit by the ISM Auditor.", "completion of satisfactory inspection by the PSC Inspectors.", "payment of port dues charges to the local port authority.", "completion of satisfactory surveys by the classification society surveyor."], "ans": 3, "exp": ""}, {"id": 55, "lesson": "Lesson 9: Classification Societies", "q": "Class is automatically suspended when:", "options": ["the annual surveys have not been completed by the end of the corresponding survey time windows.", "a ship proceeds to sea with less freeboard than that assigned.", "the owners fails to request a survey after having detected defects or damages affecting the class.", "repairs and alterations affecting the class are carried out without requesting the attendance of a surveyor."], "ans": 0, "exp": ""}, {"id": 56, "lesson": "Lesson 9: Classification Societies", "q": "When the class is suspended or withdrawn, the Society is required to inform the:", "options": ["shipowner, flag Administration and IMO.", "shipowner, charterer and flag Administration.", "shipowner, cargo owner and charterer.", "shipowner, flag Administration and underwriters."], "ans": 3, "exp": ""}, {"id": 57, "lesson": "Lesson 9: Classification Societies", "q": "IMO permits the flag Administration to delegate the inspection and survey of ships to a RO because it accepted the fact that the flag Administration:", "options": ["is not effective and reliable enough to perform these tasks.", "does not have adequate technical manpower to undertake all these tasks.", "does not have the financial resources to undertake all these tasks.", "is corrupted and incompetent in fulfilling these tasks."], "ans": 1, "exp": ""}, {"id": 58, "lesson": "Lesson 10: Carriage of Goods by Sea", "q": "The temporary form of document given to the shipper for goods which have been received on board the ship is called the:", "options": ["Receiver's receipt.", "Mate's receipt.", "Ship's receipt.", "Master's receipt."], "ans": 1, "exp": ""}, {"id": 59, "lesson": "Lesson 10: Carriage of Goods by Sea", "q": "The two parties who are normally involved in international trade are:", "options": ["Shipowner and Stevedore.", "Charterer and Pilot.", "Consignor and Consignee.", "Any of the above."], "ans": 2, "exp": ""}, {"id": 60, "lesson": "Lesson 10: Carriage of Goods by Sea", "q": "What is the document primarily used in international trade transactions of significant value, for deals between a supplier in one country and a customer in another?", "options": ["Letter of undertaking.", "Bank guarantee.", "Certificate of origin.", "Letter of credit."], "ans": 3, "exp": ""}, {"id": 61, "lesson": "Lesson 10: Carriage of Goods by Sea", "q": "The hiring of a vessel and crew for a voyage between a load port and a discharge port is called:", "options": ["Voyage charter.", "Time charter.", "Demise charter.", "Bareboat charter."], "ans": 0, "exp": ""}, {"id": 62, "lesson": "Lesson 10: Carriage of Goods by Sea", "q": "If the charterer failed to load the vessel with a full and complete cargo as provided within the terms of the contract, the shipowner is entitled to claim:", "options": ["Advance freight.", "Backfreight.", "Deadfreight.", "Demurrage."], "ans": 2, "exp": ""}, {"id": 63, "lesson": "Lesson 10: Carriage of Goods by Sea", "q": "The period of time during which a vessel under time charter is unable to meet the requirements agreed between the charterer and shipowner due to some reasons within the control of the latter is known as:", "options": ["Off-hire.", "On-hire.", "Off-peak season.", "Provisional period."], "ans": 0, "exp": ""}, {"id": 64, "lesson": "Lesson 10: Carriage of Goods by Sea", "q": "Under a voyage charter before charterer or shipper is under obligation to commence loading, the master must serve to the charterer or shipper:", "options": ["A notice of arrival.", "A notice of readiness.", "A notice of cargoworthiness.", "A notice of seaworthiness."], "ans": 1, "exp": ""}, {"id": 65, "lesson": "Lesson 10: Carriage of Goods by Sea", "q": "\"Shipped\" bill of lading is a B/L which acknowledges that the goods mentioned:", "options": ["Have been received on board.", "Have been carried from one place to another by several shipowners or by combination of different modes of transport.", "Have been received by the shipowner or his representative for subsequent placing on board.", "None of the above."], "ans": 0, "exp": ""}, {"id": 66, "lesson": "Lesson 11: General Average", "q": "The Rule of Interpretation of the York-Antwerp Rules provides that the:", "options": ["1994 Rules prevail over the 2004 Rules.", "YAR Rules have no statutory or legislative force.", "Lettered rules prevail over the numbered rules.", "Numbered rules prevail over the lettered rules."], "ans": 3, "exp": "Under the Rule of Interpretation of the York-Antwerp Rules (YAR), numbered rules (1–23, specific applications) take precedence over lettered rules (A–G, general principles) when there is any conflict."}, {"id": 67, "lesson": "Lesson 11: General Average", "q": "A ship was stranded and flooding badly. The master knew that it would likely cause damage to the dock if he takes it into the dock.", "options": ["The damage to the dock would be a general average claim only if the vessel and its cargo are successfully saved.", "The damage to the dock does not constitute a general average claim.", "The damage is general average only when the dock owner agrees to it.", "The damage is general average only if the owner agrees to pay additional premium."], "ans": 0, "exp": "General Average applies when an extraordinary sacrifice or expenditure is intentionally and reasonably made for common safety, and results in successful preservation of the common maritime adventure."}, {"id": 68, "lesson": "Lesson 11: General Average", "q": "A cargo owner can provide the ___________ to the shipowner as security for his contribution to the General Average.", "options": ["Letter of credit.", "Bail bond.", "Underwriters guarantee.", "Cargo insurance policy."], "ans": 2, "exp": "An Underwriters Guarantee is a written undertaking issued by the cargo owner's marine insurer to pay the General Average contribution. Other acceptable securities include General Average Bond, Bank Guarantee, and General Average Deposit."}, {"id": 69, "lesson": "Lesson 12: Marine Insurance", "q": "In the event of a contradiction between express and implied terms, the express terms will:", "options": ["be nullified by the operation of the law.", "be rendered obsolete.", "override the implied terms.", "be overridden by the implied terms."], "ans": 2, "exp": "Express warranties take priority over implied warranties when there is a conflict between them."}, {"id": 70, "lesson": "Lesson 12: Marine Insurance", "q": "When there is a breach of either an Express or Implied Warranty, the underwriter is discharged from all liabilities from:", "options": ["the time of breach.", "the time the breach was discovered by the underwriter.", "inception of the marine insurance policy.", "the time the insured gives notification to the underwriter."], "ans": 0, "exp": "The insurer is released from liability from the date the warranty is breached, though remaining responsible for insured losses that occurred before the breach."}, {"id": 71, "lesson": "Lesson 12: Marine Insurance", "q": "The Port Risk Policy is one that:", "options": ["covers all or many of the vessels operating under one ownership or management.", "covers the vessel against risks encountered during her stay in port.", "covers the vessel against risks encountered during a voyage from one place to another.", "covers several shipments that are declared afterwards together with other particulars."], "ans": 1, "exp": "A Port Risk Policy protects a vessel against risks while she is staying or laid up in port."}, {"id": 72, "lesson": "Lesson 12: Marine Insurance", "q": "Deviation differs from a change of voyage in that the latter involves a change in the:", "options": ["Customary route.", "Destination.", "Cargo berth but located within the same terminal.", "Port of refuge."], "ans": 1, "exp": "A change of voyage occurs when the vessel changes her intended destination, whereas deviation occurs when the vessel leaves her agreed or customary route."}, {"id": 73, "lesson": "Lesson 12: Marine Insurance", "q": "The insured will not be able to recover from the insurer if the loss of the ship's mechanical part resulted from:", "options": ["barratry.", "Latent defect.", "Ordinary leakage.", "Ordinary wear and tear."], "ans": 3, "exp": "Ordinary wear and tear refers to gradual deterioration of machinery through normal use and is an excluded risk under marine insurance."}, {"id": 74, "lesson": "Lesson 12: Marine Insurance", "q": "If there is fraud in a claim made by the insured, all claims under the policy will be:", "options": ["Referred to the court.", "Suspended until the insured compensates the insurer.", "Forfeited.", "Ignored."], "ans": 2, "exp": "A fraudulent insurance claim can result in the insured losing the right to claim under the policy."}, {"id": 75, "lesson": "Lesson 12: Marine Insurance", "q": "The Institute Cargo Clauses (A), (B) and (C) do not cover:", "options": ["Loss or damage caused by fire or explosion.", "Loss or damage caused by jettison.", "Loss or damage caused by the vessel being stranded or sunk.", "Loss or damage arising from the insolvency or financial default of the shipowners."], "ans": 3, "exp": "Insolvency or financial default of the shipowners is excluded under all three Institute Cargo Clauses."}, {"id": 76, "lesson": "Lesson 12: Marine Insurance", "q": "The Institute Cargo Clause (C) covers:", "options": ["loss or damage caused by earthquake, lightning and volcanic eruption.", "loss or damage caused by wear and tear.", "loss or damage arising from general average and salvage charges.", "loss or damage arising from nuclear war."], "ans": 2, "exp": "General average and salvage charges are covered under ICC (A), ICC (B) and ICC (C)."}, {"id": 77, "lesson": "Lesson 12: Marine Insurance", "q": "Shipowners will be required to pay a substantial sum of money in advance to join a P&I Club, which is also known as a:", "options": ["premium.", "deductible.", "call.", "membership fee."], "ans": 2, "exp": "A call is a financial contribution paid by shipowners who are members of a P&I Club to support the club's claims and operating expenses."}, {"id": 78, "lesson": "Lesson 12: Marine Insurance", "q": "Coverage that is not granted by a P&I Club includes:", "options": ["Pollution caused by oil or other substances escaping from the ship.", "liabilities arising from the fraudulent delivery of cargo.", "damage to docks, piers and other floating objects apart from ships.", "liabilities arising under towage contracts."], "ans": 1, "exp": "P&I Clubs cover third-party liabilities (pollution, damage to docks, towage liabilities) but exclude liabilities arising from fraudulent delivery of cargo."}, {"id": 79, "lesson": "Lesson 12: Marine Insurance", "q": "P&I Club cover is intended to include fines imposed on a seaman:", "options": ["for criminal acts committed in his personal capacity.", "in his capacity as the owner's representative within the scope of his employment.", "in his capacity as the owner's representative outside the scope of his duties.", "for personal acts of misconduct."], "ans": 1, "exp": "Certain fines imposed on a seaman while performing duties as the shipowner's representative may be covered; personal criminal acts and misconduct are excluded."}, {"id": 80, "lesson": "Lesson 13: Law of the Sea", "q": "Within its internal water, a coastal state:", "options": ["is to allow 'innocent passage' to all foreign vessels", "enjoys full territorial sovereignty", "has sole exploitation rights over all living and non-living resources only", "may only exercise the control necessary to prevent infringement of its customs, fiscal, immigration or sanitary laws"], "ans": 1, "exp": "Internal waters lie landward of the baseline (ports, bays, estuaries). The coastal state has full sovereignty and foreign vessels have no automatic right of innocent passage."}, {"id": 81, "lesson": "Lesson 13: Law of the Sea", "q": "Territorial Sea is defined as:", "options": ["a belt of water immediately adjacent to a state's land mass and subject to its sovereign", "a belt of water adjacent to a state's shore including islands up to 12 nautical miles", "an establishment of not more than 12 nautical miles from the baseline that is subject to the sovereign of the coastal state", "an establishment of more than 12 nautical miles from the baseline that is subject to the convention"], "ans": 2, "exp": "Under UNCLOS III, a coastal state may establish a territorial sea up to 12 nm from the baseline, exercising sovereignty over the water, airspace, seabed, and subsoil, subject to innocent passage."}, {"id": 82, "lesson": "Lesson 13: Law of the Sea", "q": "Contiguous Zone is defined as:", "options": ["an adjoining zone, whose outer limit is not more than 12 nautical miles from the baseline", "an adjoining zone, whose outer limit is not more than 24 nautical miles from the baseline", "an area not to extend beyond 12 nautical miles from the continental shelf boundary", "an area not to extend beyond 24 nautical miles from the continental shelf boundary"], "ans": 1, "exp": "Extends up to 24 nm from the baseline, where the coastal state may prevent or punish infringements of customs, fiscal, immigration, and sanitary laws."}, {"id": 83, "lesson": "Lesson 13: Law of the Sea", "q": "Exclusive Economic Zone should not extend beyond:", "options": ["12 nautical miles, adjacent to the territorial sea", "24 nautical miles, adjacent to the territorial sea", "100 nautical miles, adjacent to the territorial sea", "200 nautical miles, adjacent to the territorial sea"], "ans": 3, "exp": "Under UNCLOS III, the EEZ extends up to 200 nm from the baseline, granting sovereign rights to explore, exploit, manage, and conserve natural resources."}, {"id": 84, "lesson": "Lesson 13: Law of the Sea", "q": "Innocent Passage may be breached when:", "options": ["Launching, landing or taking on board of any aircraft", "Carrying out of research or survey activities", "Carrying out any exercises or practice with weapons of any kind", "all of the above"], "ans": 3, "exp": "Under Article 19 of UNCLOS III, launching aircraft, conducting research/surveys, or weapons exercises prejudice the coastal state's peace, good order, or security and render passage non-innocent."}, {"id": 85, "lesson": "Lesson 13: Law of the Sea", "q": "What are the limits set by UNCLOS III?", "options": ["12 nautical miles territorial sea and 200 nautical miles Exclusive Economic Zone", "3 nautical miles territorial sea and 200 nautical miles Exclusive Economic Zone", "6 nautical miles territorial sea and 24 nautical miles Contiguous Zone", "12 nautical miles Internal Water and 24 nautical miles Contiguous Zone"], "ans": 0, "exp": "UNCLOS III sets maximum limits of 12 nm (Territorial Sea), 24 nm (Contiguous Zone), and 200 nm (EEZ) from the baseline."}, {"id": 86, "lesson": "Lesson 13: Law of the Sea", "q": "What are a state's rights in the 12 nautical mile territorial sea?", "options": ["Enforce any law, regulate any use and exploit any resource", "Shoot and kill any enemies regardless of threats", "Exploit only the oil on the ocean bed and fish on the surface", "none of the above"], "ans": 0, "exp": "A coastal state has sovereignty over its territorial sea to enforce laws, regulate activities, and exploit resources, subject to foreign vessels' right of innocent passage."}, {"id": 87, "lesson": "Lesson 13: Law of the Sea", "q": "What are the coastal state's rights in the 24 nautical mile contiguous zone?", "options": ["Right of Pursuit - Used by coast guard or equivalent to pursue, arrest and detain drug smugglers, illegal immigrants, customs or tax evaders", "Shoot and kill any enemies regardless of threats", "Enforce any law, regulate any use and exploit any resource", "none of the above"], "ans": 0, "exp": "The coastal state has limited enforcement jurisdiction (not full sovereignty) in the contiguous zone for customs, fiscal, immigration, and sanitary laws."}, {"id": 88, "lesson": "Lesson 14: STCW & ISM Code", "q": "The term used to refer to an action to prevent any incident which does not comply with the company SMS procedures and may lead to an accident is known as:", "options": ["Non-conformity.", "Observation.", "Corrective Action.", "Major Non-conformity."], "ans": 2, "exp": "Corrective action prevents the recurrence of an incident or situation that does not comply with the Company's Safety Management System (SMS) procedures."}, {"id": 89, "lesson": "Lesson 14: STCW & ISM Code", "q": "A document that is issued to a ship by the Administration to verify that the company management operates in accordance with the approved SMS is the:", "options": ["Safety Management Certificate.", "Document of Compliance.", "Ship Management Certificate.", "Security Operation Certificate."], "ans": 0, "exp": "The Safety Management Certificate (SMC) is issued to an individual ship; the Document of Compliance (DOC) is issued to the shipping company."}, {"id": 90, "lesson": "Lesson 14: STCW & ISM Code", "q": "Two of the objectives of the ISM Code are:", "options": ["To ensure security of the ship and avoidance of damage to the marine environment.", "To ensure safety at sea and provide the minimum requirements for seafarers to work on a ship.", "To prevent marine pollution and provide the new requirements relating to training in modern technology.", "To prevent human injury or loss of life and avoidance of damage to the marine environment."], "ans": 3, "exp": "Main ISM Code objectives: ensure safety at sea, prevent human injury/loss of life, and avoid damage to the environment (especially marine) and property."}, {"id": 91, "lesson": "Lesson 14: STCW & ISM Code", "q": "The ISM Code is not applicable to:", "options": ["Mobile offshore drilling units of 500 GT and above.", "Aircraft carriers of 500 GT and above.", "High speed passenger crafts.", "Chemical tankers and gas carriers of 500 GT and above."], "ans": 1, "exp": "Under SOLAS Chapter IX, ISM Code applies to passenger ships (including high-speed craft), oil/chemical tankers, gas carriers, bulk carriers, other cargo ships ≥ 500 GT, and MODUs ≥ 500 GT—not warships/aircraft carriers."}, {"id": 92, "lesson": "Lesson 14: STCW & ISM Code", "q": "A vessel that is registered under the flag of a non-White List flag state might be ________ in a White-List port.", "options": ["Destroyed.", "Detained indefinitely.", "Forfeited.", "Vigorously inspected."], "ans": 3, "exp": "Vessels registered under a non-White List flag state face stricter Port State Control (PSC) inspections of certificates, training records, watchkeeping standards, and safety procedures."}, {"id": 93, "lesson": "Lesson 14: STCW & ISM Code", "q": "One of the main changes that the STCW Manila Amendments 2010 have made is:", "options": ["Minimum hours of rest in a week period is increased to 77 hours from 70 hours.", "Minimum hours of rest in a day period is reduced to 70 hours from 77 hours.", "Seafarers must have 11 hours rest in any 24-hour period with no exceptions, except during an emergency.", "Seafarers must have 10 hours rest in any 24-hour period with no exceptions, including during an emergency."], "ans": 0, "exp": "Manila Amendments 2010 require at least 10 hours of rest in any 24-hour period (divided into max 2 periods, one at least 6 hours, interval ≤ 14 hours) and at least 77 hours in any 7-day period."}, {"id": 94, "lesson": "Lesson 15: Polar Code", "q": "The Polar Code introduces mandatory measures covering:", "options": ["Safety and security.", "Health and safety.", "Security and pollution prevention.", "Safety and pollution prevention."], "ans": 3, "exp": "The Polar Code contains mandatory requirements for ship safety under Part I-A and pollution prevention under Part II-A."}, {"id": 95, "lesson": "Lesson 15: Polar Code", "q": "Under the Polar Code, ships intending to operate in the defined waters of the Antarctic and Arctic will require to apply for a:", "options": ["Document of Compliance.", "Polar Class Certificate.", "Polar Ship Certificate.", "Polar Safety Certificate."], "ans": 2, "exp": "Ships operating in polar waters must obtain a Polar Ship Certificate after an assessment of their operating conditions, limitations and hazards."}, {"id": 96, "lesson": "Lesson 15: Polar Code", "q": "The term \"Open waters\" under the Polar Code means:", "options": ["No ice present.", "A large area of freely navigable water in which sea ice is present in concentration less than 1/10.", "A water in which sea ice is present in concentration of 1/10 or over.", "Substantial amount of ice present."], "ans": 1, "exp": "Open water refers to a large area of freely navigable water where sea ice concentration is less than 1/10."}, {"id": 97, "lesson": "Lesson 15: Polar Code", "q": "The basic training requirements for ships operating in polar waters are applicable for:", "options": ["Masters, chief mates and officers in charge of a navigational watch.", "Masters and chief mates in charge of a navigational watch.", "Masters, officers and crew performing watch keeping duties on the bridge.", "Deck officers and marine engineers performing watch keeping duties on board the vessel."], "ans": 0, "exp": "Masters, chief mates and officers in charge of a navigational watch must complete approved basic polar waters training to understand navigation hazards in Polar Regions."}, {"id": 98, "lesson": "Lesson 15: Polar Code", "q": "The categories of ships that are required to participate in the ship reporting system in the Barents Area include:", "options": ["Any ship not under command and all tankers with a gross tonnage of 5,000 and above.", "Any ship restricted in their ability to manoeuvre and naval ships.", "Any vessel towing and having defective navigational aids.", "All tankers and all ships carrying hazardous cargoes."], "ans": 3, "exp": "The Barents Area Ship Reporting System requires all tankers and ships carrying hazardous cargoes to participate, regardless of their gross tonnage."}];
+
+let activeList = [...ALL_QUESTIONS];
+let currentIndex = 0;
+let userAnswers = {}; // key: question.id, value: selected option index
+
+const lessonSelect = document.getElementById('lessonSelect');
+const counterText = document.getElementById('counterText');
+const scoreText = document.getElementById('scoreText');
+const progressFill = document.getElementById('progressFill');
+const lessonBadge = document.getElementById('lessonBadge');
+const questionText = document.getElementById('questionText');
+const optionsContainer = document.getElementById('optionsContainer');
+const explanationBox = document.getElementById('explanationBox');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const jumpInput = document.getElementById('jumpInput');
+const quizCard = document.getElementById('quizCard');
+const summaryPanel = document.getElementById('summaryPanel');
+const navFooter = document.getElementById('navFooter');
+
+// Populate lesson filter
+const lessons = [...new Set(ALL_QUESTIONS.map(q => q.lesson))];
+lessons.forEach(lesson => {
+  const count = ALL_QUESTIONS.filter(q => q.lesson === lesson).length;
+  const opt = document.createElement('option');
+  opt.value = lesson;
+  opt.textContent = `${lesson} (${count} Qs)`;
+  lessonSelect.appendChild(opt);
+});
+
+function updateStats() {
+  const total = activeList.length;
+  let answeredCount = 0;
+  let correctCount = 0;
+  activeList.forEach(q => {
+    if (userAnswers[q.id] !== undefined) {
+      answeredCount++;
+      if (userAnswers[q.id] === q.ans) correctCount++;
+    }
+  });
+  counterText.textContent = `Question ${currentIndex + 1} of ${total}`;
+  scoreText.textContent = `Score: ${correctCount} / ${answeredCount} answered`;
+  const pct = total > 0 ? ((currentIndex + 1) / total) * 100 : 0;
+  progressFill.style.width = `${pct}%`;
+  jumpInput.max = total;
+  jumpInput.value = currentIndex + 1;
+}
+
+function renderQuestion() {
+  quizCard.style.display = 'block';
+  navFooter.style.display = 'flex';
+  summaryPanel.classList.remove('show');
+
+  const q = activeList[currentIndex];
+  if (!q) return;
+
+  lessonBadge.textContent = q.lesson;
+  questionText.textContent = `Q${q.id}. ${q.q}`;
+  optionsContainer.innerHTML = '';
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const chosen = userAnswers[q.id];
+  const isAnswered = chosen !== undefined;
+
+  q.options.forEach((optText, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.disabled = isAnswered;
+
+    if (isAnswered) {
+      if (idx === q.ans) btn.classList.add('correct');
+      else if (idx === chosen) btn.classList.add('wrong');
+    }
+
+    const letterSpan = document.createElement('span');
+    letterSpan.className = 'option-letter';
+    letterSpan.textContent = letters[idx];
+
+    const textSpan = document.createElement('span');
+    textSpan.textContent = optText;
+
+    btn.appendChild(letterSpan);
+    btn.appendChild(textSpan);
+
+    btn.addEventListener('click', () => {
+      userAnswers[q.id] = idx;
+      renderQuestion();
+    });
+
+    optionsContainer.appendChild(btn);
+  });
+
+  if (isAnswered) {
+    const status = chosen === q.ans ? 'Correct!' : `Incorrect. Correct answer: (${letters[q.ans]}) ${q.options[q.ans]}`;
+    explanationBox.innerHTML = `<strong>${status}</strong>${q.exp ? '<br>' + q.exp : ''}`;
+    explanationBox.classList.add('show');
+  } else {
+    explanationBox.classList.remove('show');
+    explanationBox.innerHTML = '';
+  }
+
+  prevBtn.disabled = currentIndex === 0;
+  nextBtn.textContent = currentIndex === activeList.length - 1 ? 'Finish Set' : 'Next →';
+  updateStats();
+}
+
+function showSummary() {
+  quizCard.style.display = 'none';
+  navFooter.style.display = 'none';
+  summaryPanel.classList.add('show');
+
+  const total = activeList.length;
+  let correctCount = 0;
+  let missed = [];
+  activeList.forEach(q => {
+    if (userAnswers[q.id] === q.ans) correctCount++;
+    else missed.push(q);
+  });
+
+  const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+  document.getElementById('finalScore').textContent = `${correctCount} / ${total}`;
+  document.getElementById('finalPercent').textContent = `Accuracy: ${pct}% (${missed.length} missed or unanswered)`;
+
+  const reviewBtn = document.getElementById('reviewWrongBtn');
+  reviewBtn.style.display = missed.length > 0 ? 'inline-block' : 'none';
+}
+
+lessonSelect.addEventListener('change', () => {
+  const val = lessonSelect.value;
+  activeList = val === 'ALL' ? [...ALL_QUESTIONS] : ALL_QUESTIONS.filter(q => q.lesson === val);
+  currentIndex = 0;
+  renderQuestion();
+});
+
+document.getElementById('shuffleBtn').addEventListener('click', () => {
+  for (let i = activeList.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [activeList[i], activeList[j]] = [activeList[j], activeList[i]];
+  }
+  currentIndex = 0;
+  renderQuestion();
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  activeList.forEach(q => delete userAnswers[q.id]);
+  currentIndex = 0;
+  renderQuestion();
+});
+
+prevBtn.addEventListener('click', () => {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+  }
+});
+
+nextBtn.addEventListener('click', () => {
+  if (currentIndex < activeList.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  } else {
+    showSummary();
+  }
+});
+
+jumpInput.addEventListener('change', () => {
+  let num = parseInt(jumpInput.value, 10);
+  if (isNaN(num)) return;
+  num = Math.max(1, Math.min(activeList.length, num));
+  currentIndex = num - 1;
+  renderQuestion();
+});
+
+document.getElementById('reviewWrongBtn').addEventListener('click', () => {
+  const missed = activeList.filter(q => userAnswers[q.id] !== q.ans);
+  if (missed.length > 0) {
+    missed.forEach(q => delete userAnswers[q.id]);
+    activeList = missed;
+    currentIndex = 0;
+    renderQuestion();
+  }
+});
+
+document.getElementById('restartSummaryBtn').addEventListener('click', () => {
+  activeList.forEach(q => delete userAnswers[q.id]);
+  currentIndex = 0;
+  renderQuestion();
+});
+
+renderQuestion();
+</script>
+</body>
+</html>
