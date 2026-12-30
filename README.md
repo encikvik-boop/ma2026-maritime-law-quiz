@@ -1,1 +1,1 @@
-# ma2026-maritime-law-quiz.
+# ma2026-maritime-law-quiz
